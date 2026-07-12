@@ -17,8 +17,8 @@
 
 #define OCL_NAME 								"libOCl"
 #define OCL_MAJOR_VERSION						"0"
-#define OCL_MINOR_VERSION						"0"
-#define OCL_MICRO_VERSION						"9"
+#define OCL_MINOR_VERSION						"1"
+#define OCL_MICRO_VERSION						"1"
 #define OCL_VERSION								OCL_MAJOR_VERSION "." OCL_MINOR_VERSION "." OCL_MICRO_VERSION
 #define OCL_DESCRIPTION							"C library for interacting with Ollama server"
 
@@ -132,6 +132,7 @@ int OCl_shutdown();
 int OCl_flush_context(OCl *);
 int OCl_load_model(OCl *, bool load);
 int OCl_send_chat(OCl *, const char *, const char *, void (*)(const char *, bool, int));
+
 int OCl_check_service_status(OCl *);
 int OCl_check_model_loaded(OCl *);
 char * OCL_error_handling(OCl *, int);
