@@ -1,6 +1,8 @@
 ### ollama-c-lient-v0.1.1 Under-Dev/Testing
 #### date:
 #### severity: low
+#### improvements:
+- added 'prompt_eval_cached_count' to '--show-response-info'
 #### new-features:
 - '--add-context' (_experimental_) stdouts a string with context format. Usage: [assistant-msg] | ./ollama-c-lient --add-context "[user-msg]". V.gr.: echo "$(cat document.txt)" | ./ollama-c-lient --add-context "CONTEXT document.txt" >> context.ocl. This is an ad-hoc experimental way to "attach" context and is under reviewing.
 

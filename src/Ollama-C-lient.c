@@ -235,6 +235,8 @@ static void print_response_info(){
 	print_msg_to_stderr(buffer,"",false,INFO_MSG);
 	snprintf(buffer,1024,"- Number of tokens in the prompt (prompt_eval_count): %d",OCL_get_response_prompt_eval_count(ocl));
 	print_msg_to_stderr(buffer,"",false,INFO_MSG);
+	snprintf(buffer,1024,"- Number of prompt tokens read from the cache (prompt_eval_cached_count): %d",OCL_get_response_prompt_eval_cached_count(ocl));
+	print_msg_to_stderr(buffer,"",false,INFO_MSG);
 	snprintf(buffer,1024,"- Number of tokens in the response (eval_count): %d",OCL_get_response_eval_count(ocl));
 	print_msg_to_stderr(buffer,"",false,INFO_MSG);
 	snprintf(buffer,1024,"- Tokens per sec.: %.4f",OCL_get_response_tokens_per_sec(ocl));
@@ -502,6 +504,7 @@ void create_json(){
 			"\"eval_duration\": %.4f,\n"
 			"\"total_duration\": %.4f,\n"
 			"\"prompt_eval_count\": %d,\n"
+			"\"prompt_eval_cached_count\": %d,\n"
 			"\"eval_count\": %d,\n"
 			"\"tokens_per_sec\": %.4f,\n"
 			"\"count_chars\": %d,\n"
@@ -519,6 +522,7 @@ void create_json(){
 			,OCL_get_response_eval_duration(ocl)
 			,OCL_get_response_total_duration(ocl)
 			,OCL_get_response_prompt_eval_count(ocl)
+			,OCL_get_response_prompt_eval_cached_count(ocl)
 			,OCL_get_response_eval_count(ocl)
 			,OCL_get_response_tokens_per_sec(ocl)
 			,OCL_get_response_chars_content(ocl)

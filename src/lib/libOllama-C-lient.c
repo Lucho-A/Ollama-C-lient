@@ -79,6 +79,7 @@ struct _ocl_response{
 	double evalDuration;
 	double totalDuration;
 	int promptEvalCount;
+	int promptEvalCachedCount;
 	int evalCount;
 	double tokensPerSec;
 	bool done;
@@ -162,6 +163,7 @@ double OCL_get_response_prompt_eval_duration(const OCl *ocl){ return ocl->ocl_re
 double OCL_get_response_eval_duration(const OCl *ocl){ return ocl->ocl_resp->evalDuration;}
 double OCL_get_response_total_duration(const OCl *ocl){ return ocl->ocl_resp->totalDuration;}
 int OCL_get_response_prompt_eval_count(const OCl *ocl){ return ocl->ocl_resp->promptEvalCount;}
+int OCL_get_response_prompt_eval_cached_count(const OCl *ocl){ return ocl->ocl_resp->promptEvalCachedCount;}
 int OCL_get_response_eval_count(const OCl *ocl){ return ocl->ocl_resp->evalCount;}
 double OCL_get_response_tokens_per_sec(const OCl *ocl){ return ocl->ocl_resp->tokensPerSec;}
 int OCL_get_response_chars_content(const OCl *ocl){ return strlen(ocl->ocl_resp->content);}
@@ -1014,6 +1016,7 @@ static int send_message(OCl *ocl, char const *payload, void (*callback)(const ch
 						if(get_string_from_token(buffer, "\"eval_duration\":", result, '}',0)) ocl->ocl_resp->evalDuration=strtod(result,NULL)/1000000000.0;
 						if(get_string_from_token(buffer, "\"total_duration\":", result, ',',0)) ocl->ocl_resp->totalDuration=strtod(result,NULL)/1000000000.0;
 						if(get_string_from_token(buffer, "\"prompt_eval_count\":", result, ',',0)) ocl->ocl_resp->promptEvalCount=strtol(result,NULL,10);
+						if(get_string_from_token(buffer, "\"prompt_eval_cached_count\":", result, ',',0)) ocl->ocl_resp->promptEvalCachedCount=strtol(result,NULL,10);
 						if(get_string_from_token(buffer, "\"eval_count\":", result, '}',',')) ocl->ocl_resp->evalCount=strtol(result,NULL,10);
 						if(ocl->ocl_resp->evalDuration!=0) ocl->ocl_resp->tokensPerSec=ocl->ocl_resp->evalCount/ocl->ocl_resp->evalDuration;
 						break;
